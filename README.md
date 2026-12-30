@@ -3,11 +3,14 @@
 把微信支付导出的年度账单，整理成一份看得懂、可离线打开的收支报告。  
 **只做聚合，不搬运明细；仓库里只有合成演示数据。**
 
+[GitHub 仓库](https://github.com/wangzuxuan/wechat-bill-analyzer) · [在线演示](https://wangzuxuan.github.io/wechat-bill-analyzer/)
+
 ![合成演示报告预览](docs/preview.png)
 
 ## 演示
 
-- 直接打开：[合成演示报告](reports/demo_report.html)
+- 在线查看：[合成演示报告（GitHub Pages）](https://wangzuxuan.github.io/wechat-bill-analyzer/)
+- 本地文件：[reports/demo_report.html](reports/demo_report.html)
 - 合成账单文件：[demo_bills.synthetic.xlsx](data/demo_bills.synthetic.xlsx)
 - 报告预览图：[docs/preview.png](docs/preview.png)
 
@@ -31,6 +34,9 @@
 需要 Python 3.10 或更高版本（本项目在 Python 3.12 下测试）。
 
 ```bash
+git clone https://github.com/wangzuxuan/wechat-bill-analyzer.git
+cd wechat-bill-analyzer
+
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -135,6 +141,8 @@ wechat-bill-analyzer/
 │   └── generate_demo.py
 ├── tests/
 ├── README.md
+├── index.html            # GitHub Pages 入口，跳转到演示报告
+├── .nojekyll             # 让 GitHub Pages 直接托管静态报告
 ├── requirements.txt
 ├── pyproject.toml
 ├── LICENSE
