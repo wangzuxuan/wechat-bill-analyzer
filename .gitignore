@@ -1,0 +1,31 @@
+# Real bill exports must never be committed.
+*.xlsx
+!data/demo_bills.synthetic.xlsx
+
+# CSV exports can contain private aggregates; only the demo aggregate is allowed.
+*.csv
+!reports/demo_safe_aggregates.csv
+
+# Treat all report files as local unless explicitly allowlisted.
+reports/*
+!reports/demo_report.html
+!reports/demo_summary.json
+!reports/demo_safe_aggregates.csv
+
+# Private working directories and secrets.
+private/
+raw/
+*.sql
+.env
+.env.*
+
+# Python and editor noise.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+
+# macOS.
+.DS_Store

@@ -1,0 +1,183 @@
+{
+  "is_demo": true,
+  "generated_on": "2026-12-30",
+  "transaction_count": 928,
+  "expense_count": 871,
+  "income_count": 28,
+  "neutral_count": 29,
+  "total_expense": 21149.06,
+  "total_income": 27087.92,
+  "net": 5938.86,
+  "total_neutral": 12400.0,
+  "savings_rate": 0.219244,
+  "average_monthly_expense": 1762.42,
+  "average_daily_expense": 57.94,
+  "date_start": "2026-01-01",
+  "date_end": "2026-12-31",
+  "month_count": 12,
+  "monthly": [
+    {
+      "month": "2026-01",
+      "expense": 1332.19,
+      "income": 1589.38,
+      "neutral": 800.0,
+      "net": 257.19,
+      "transaction_count": 69
+    },
+    {
+      "month": "2026-02",
+      "expense": 2537.4,
+      "income": 1557.96,
+      "neutral": 400.0,
+      "net": -979.44,
+      "transaction_count": 80
+    },
+    {
+      "month": "2026-03",
+      "expense": 1134.53,
+      "income": 2203.96,
+      "neutral": 1300.0,
+      "net": 1069.43,
+      "transaction_count": 69
+    },
+    {
+      "month": "2026-04",
+      "expense": 1803.75,
+      "income": 2022.14,
+      "neutral": 1000.0,
+      "net": 218.39,
+      "transaction_count": 84
+    },
+    {
+      "month": "2026-05",
+      "expense": 1348.96,
+      "income": 1535.31,
+      "neutral": 1000.0,
+      "net": 186.35,
+      "transaction_count": 78
+    },
+    {
+      "month": "2026-06",
+      "expense": 1839.02,
+      "income": 3130.23,
+      "neutral": 1100.0,
+      "net": 1291.21,
+      "transaction_count": 74
+    },
+    {
+      "month": "2026-07",
+      "expense": 2022.4,
+      "income": 2098.85,
+      "neutral": 1000.0,
+      "net": 76.45,
+      "transaction_count": 81
+    },
+    {
+      "month": "2026-08",
+      "expense": 1820.11,
+      "income": 1500.0,
+      "neutral": 1300.0,
+      "net": -320.11,
+      "transaction_count": 76
+    },
+    {
+      "month": "2026-09",
+      "expense": 1626.91,
+      "income": 2700.0,
+      "neutral": 1300.0,
+      "net": 1073.09,
+      "transaction_count": 72
+    },
+    {
+      "month": "2026-10",
+      "expense": 2112.86,
+      "income": 2211.71,
+      "neutral": 900.0,
+      "net": 98.85,
+      "transaction_count": 84
+    },
+    {
+      "month": "2026-11",
+      "expense": 1676.33,
+      "income": 4297.87,
+      "neutral": 1200.0,
+      "net": 2621.54,
+      "transaction_count": 83
+    },
+    {
+      "month": "2026-12",
+      "expense": 1894.6,
+      "income": 2240.51,
+      "neutral": 1100.0,
+      "net": 345.91,
+      "transaction_count": 78
+    }
+  ],
+  "categories": [
+    {
+      "category": "餐饮美食",
+      "amount": 9117.21,
+      "share": 0.431093,
+      "transaction_count": 572
+    },
+    {
+      "category": "日用购物",
+      "amount": 5846.68,
+      "share": 0.276451,
+      "transaction_count": 63
+    },
+    {
+      "category": "交通出行",
+      "amount": 1478.66,
+      "share": 0.069916,
+      "transaction_count": 150
+    },
+    {
+      "category": "转账人情",
+      "amount": 1340.0,
+      "share": 0.06336,
+      "transaction_count": 11
+    },
+    {
+      "category": "学习提升",
+      "amount": 1245.19,
+      "share": 0.058877,
+      "transaction_count": 12
+    },
+    {
+      "category": "居住通讯",
+      "amount": 1082.0,
+      "share": 0.051161,
+      "transaction_count": 14
+    },
+    {
+      "category": "运动娱乐",
+      "amount": 994.32,
+      "share": 0.047015,
+      "transaction_count": 48
+    },
+    {
+      "category": "医疗健康",
+      "amount": 45.0,
+      "share": 0.002128,
+      "transaction_count": 1
+    }
+  ],
+  "peak_expense_month": {
+    "month": "2026-02",
+    "expense": 2537.4,
+    "income": 1557.96,
+    "neutral": 400.0,
+    "net": -979.44,
+    "transaction_count": 80
+  },
+  "top_category": {
+    "category": "餐饮美食",
+    "amount": 9117.21,
+    "share": 0.431093,
+    "transaction_count": 572
+  },
+  "uncategorized_count": 0,
+  "skipped_rows": 0,
+  "data_note": "合成演示数据，不对应任何真实用户或真实交易。"
+}

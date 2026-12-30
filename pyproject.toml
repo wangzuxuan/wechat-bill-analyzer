@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-bill-analyzer"
+version = "0.1.0"
+description = "Local, privacy-minded analysis and offline reporting for WeChat Pay bill exports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "wzx" }]
+keywords = ["wechat", "bill", "privacy", "pandas", "report", "offline"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["pandas>=2.0", "openpyxl>=3.1"]
+
+[project.scripts]
+wechat-bill-analyzer = "bill_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bill_analyzer*"]

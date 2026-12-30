@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="wechat-bill-analyzer 0.1.0">
+  <title>微信支付账单分析 · 合成演示</title>
+  <style>
+:root {
+  --paper: #f3ede1;
+  --paper-deep: #e7dcc8;
+  --card: #fffdf8;
+  --ink: #1b2a25;
+  --ink-soft: #46564f;
+  --muted: #7b857d;
+  --line: rgba(27, 42, 37, 0.12);
+  --teal: #0f5b52;
+  --teal-bright: #1f7a6c;
+  --jade: #2d7c6f;
+  --coral: #cf6248;
+  --amber: #c98a2e;
+  --shadow: 0 18px 50px rgba(53, 40, 20, 0.06);
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 4%, rgba(207, 98, 72, 0.10), transparent 32rem),
+    radial-gradient(circle at 92% 0%, rgba(15, 91, 82, 0.13), transparent 38rem),
+    var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 26px 0 54px;
+}
+
+.hero {
+  position: relative;
+  padding: 30px 0 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff8e9;
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.badge.demo {
+  color: #6c480d;
+  background: #f5e2b8;
+  border-color: #e7c98d;
+}
+
+.badge.local {
+  color: var(--teal);
+  background: rgba(15, 91, 82, 0.08);
+  border-color: rgba(15, 91, 82, 0.18);
+}
+
+h1 {
+  max-width: 850px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(42px, 6.2vw, 70px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 680px;
+  margin: 20px 0 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  margin: 30px 0 0;
+}
+
+.meta-row div {
+  min-width: 120px;
+}
+
+.meta-row dt {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.meta-row dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-rule {
+  width: 62px;
+  height: 4px;
+  margin-top: 32px;
+  border-radius: 99px;
+  background: var(--coral);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0 32px;
+}
+
+.metric {
+  position: relative;
+  overflow: hidden;
+  padding: 19px 18px 17px 21px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(53, 40, 20, 0.05);
+}
+
+.metric::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent, var(--teal));
+}
+
+.metric .label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.metric .value {
+  margin-top: 9px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 31px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.metric .note {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.metric.dark {
+  border-color: transparent;
+  background: var(--teal);
+  color: #fbf5e8;
+  box-shadow: 0 18px 46px rgba(15, 91, 82, 0.22);
+}
+
+.metric.dark .label,
+.metric.dark .note { color: rgba(251, 245, 232, 0.72); }
+
+.metric.dark .value.negative { color: #ffd4c6; }
+
+.metric .value.negative,
+td.negative { color: var(--coral); }
+
+td.positive { color: var(--jade); }
+
+.panel {
+  margin-bottom: 20px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.section-head {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.section-no {
+  min-width: 30px;
+  padding-top: 6px;
+  border-top: 2px solid var(--coral);
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.section-head p,
+.section-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend .expense { background: var(--coral); }
+.legend .income { background: var(--teal-bright); }
+
+.chart-scroll {
+  overflow-x: auto;
+  padding: 4px 0 0;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  overflow: visible;
+  font-family: var(--sans);
+}
+
+.axis-text {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis-label {
+  fill: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-line {
+  stroke: rgba(27, 42, 37, 0.09);
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: rgba(27, 42, 37, 0.22);
+  stroke-width: 1.2;
+}
+
+.bar {
+  transition: opacity 0.16s ease;
+}
+
+.month-group:hover .bar { opacity: 0.72; }
+
+.bar-expense { fill: var(--coral); }
+.bar-income { fill: var(--teal-bright); }
+
+.cat-label {
+  fill: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cat-track { fill: #f0e8d9; }
+
+.cat-amount {
+  fill: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-share {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-bar.c0 { fill: var(--teal); }
+.cat-bar.c1 { fill: var(--amber); }
+.cat-bar.c2 { fill: var(--coral); }
+.cat-bar.c3 { fill: #668a73; }
+.cat-bar.c4 { fill: #a56a37; }
+
+.chart-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.obs-section {
+  margin: 26px 0 22px;
+}
+
+.observations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.observation {
+  padding: 21px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(245, 238, 224, 0.9));
+}
+
+.observation .tag {
+  margin: 0;
+  color: var(--teal);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.observation .headline {
+  margin: 7px 0 6px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.observation p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.observation strong {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  padding: 12px 15px;
+  background: rgba(15, 91, 82, 0.06);
+  color: var(--teal);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child,
+td:first-child { text-align: left; }
+
+td {
+  padding: 11px 15px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+tbody tr:hover { background: rgba(255, 255, 255, 0.62); }
+
+tfoot td {
+  border-top: 1px solid rgba(15, 91, 82, 0.2);
+  background: rgba(15, 91, 82, 0.04);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.month-cell {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rank {
+  width: 50px;
+  color: var(--muted);
+}
+
+.privacy {
+  margin-top: 34px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(27, 42, 37, 0.04);
+}
+
+.privacy h2 {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.privacy p {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 920px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric.dark { grid-column: span 2; }
+  .observations { grid-template-columns: 1fr; }
+  .panel { padding: 23px; }
+}
+
+@media (max-width: 600px) {
+  .page { width: min(100% - 26px, 1120px); padding-top: 12px; }
+  .hero-top { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 28px; }
+  .metrics { grid-template-columns: 1fr; }
+  .metric.dark { grid-column: auto; }
+  .panel { padding: 19px 16px; border-radius: 20px; }
+  .observation { padding: 18px; }
+  .privacy { padding: 22px 19px; }
+  .meta-row { gap: 12px 22px; }
+  .lede { font-size: 14.5px; }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; }
+  .page { width: 100%; padding: 0; }
+  .panel,
+  .metric,
+  .observation { box-shadow: none; break-inside: avoid; }
+  .chart-scroll,
+  .table-wrap { overflow: visible; }
+  svg.chart { min-width: 0; }
+  .hero { padding-top: 0; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <p class="eyebrow">WECHAT PAY · ANNUAL REVIEW</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="brand"><span class="brand-mark">账</span> BILL ANALYZER</span>
+          <span class="badge demo">合成演示数据</span>
+        </div>
+      </div>
+      <h1>微信支付账单分析</h1>
+      <p class="lede">这是一份用合成数据生成的展示样例，不对应任何真实用户。所有月份、类别和金额都由固定随机种子生成，用来演示分析流程与报告样式。</p>
+      <dl class="meta-row">
+        <div><dt>账单区间</dt><dd>2026-01-01 — 2026-12-31</dd></div>
+        <div><dt>覆盖月份</dt><dd>12 个月</dd></div>
+        <div><dt>生成日期</dt><dd>2026-12-30</dd></div>
+      </dl>
+      <div class="hero-rule"></div>
+    </header>
+
+    <main>
+      <section class="metrics" aria-label="核心指标"><article class="metric" style="--accent:var(--coral)"><p class="label">总支出</p><div class="value ">¥21,149.06</div><div class="note">871 笔支出</div></article><article class="metric" style="--accent:var(--teal-bright)"><p class="label">总收入</p><div class="value ">¥27,087.92</div><div class="note">28 笔收入</div></article><article class="metric dark" style="--accent:var(--amber)"><p class="label">净结余</p><div class="value ">¥5,938.86</div><div class="note">储蓄率 21.9%</div></article><article class="metric" style="--accent:var(--amber)"><p class="label">月均支出</p><div class="value ">¥1,762.42</div><div class="note">12 个月 · 日均 ¥57.94</div></article><article class="metric" style="--accent:var(--teal)"><p class="label">交易笔数</p><div class="value ">928</div><div class="note">871 支出 · 28 收入<br>含 29 笔中性交易</div></article></section>
+
+      <section class="panel" id="monthly" aria-labelledby="monthly-title">
+        <div class="section-head"><span class="section-no">01</span><div><h2>月度收支</h2><p>每个月的钱从哪里来、到哪里去；悬停柱形可查看当月净结余。</p></div></div>
+        <div class="legend">
+          <span><i class="expense"></i>支出</span>
+          <span><i class="income"></i>收入</span>
+        </div>
+        <div class="chart-scroll"><svg class="chart" viewBox="0 0 1000 352" role="img" aria-label="月度收支柱状图，共 12 个月" xmlns="http://www.w3.org/2000/svg"><line class="baseline" x1="76" y1="302.00" x2="984" y2="302.00"/><text class="axis-text" x="65" y="306.00" text-anchor="end">¥0</text><line class="grid-line" x1="76" y1="245.60" x2="984" y2="245.60"/><text class="axis-text" x="65" y="249.60" text-anchor="end">¥1,000</text><line class="grid-line" x1="76" y1="189.20" x2="984" y2="189.20"/><text class="axis-text" x="65" y="193.20" text-anchor="end">¥2,000</text><line class="grid-line" x1="76" y1="132.80" x2="984" y2="132.80"/><text class="axis-text" x="65" y="136.80" text-anchor="end">¥3,000</text><line class="grid-line" x1="76" y1="76.40" x2="984" y2="76.40"/><text class="axis-text" x="65" y="80.40" text-anchor="end">¥4,000</text><line class="grid-line" x1="76" y1="20.00" x2="984" y2="20.00"/><text class="axis-text" x="65" y="24.00" text-anchor="end">¥5,000</text><g class="month-group"><title>2026-01｜支出 ¥1,332.19｜收入 ¥1,589.38｜净结余 ¥257.19</title><rect x="88.33" y="226.86" width="23.00" height="75.14" rx="3" class="bar bar-expense"/><rect x="116.33" y="212.36" width="23.00" height="89.64" rx="3" class="bar bar-income"/><text class="axis-label" x="113.83" y="329" text-anchor="middle">26/01</text></g><g class="month-group"><title>2026-02｜支出 ¥2,537.40｜收入 ¥1,557.96｜净结余 -¥979.44</title><rect x="164.00" y="158.89" width="23.00" height="143.11" rx="3" class="bar bar-expense"/><rect x="192.00" y="214.13" width="23.00" height="87.87" rx="3" class="bar bar-income"/><text class="axis-label" x="189.50" y="329" text-anchor="middle">26/02</text></g><g class="month-group"><title>2026-03｜支出 ¥1,134.53｜收入 ¥2,203.96｜净结余 ¥1,069.43</title><rect x="239.67" y="238.01" width="23.00" height="63.99" rx="3" class="bar bar-expense"/><rect x="267.67" y="177.70" width="23.00" height="124.30" rx="3" class="bar bar-income"/><text class="axis-label" x="265.17" y="329" text-anchor="middle">26/03</text></g><g class="month-group"><title>2026-04｜支出 ¥1,803.75｜收入 ¥2,022.14｜净结余 ¥218.39</title><rect x="315.33" y="200.27" width="23.00" height="101.73" rx="3" class="bar bar-expense"/><rect x="343.33" y="187.95" width="23.00" height="114.05" rx="3" class="bar bar-income"/><text class="axis-label" x="340.83" y="329" text-anchor="middle">26/04</text></g><g class="month-group"><title>2026-05｜支出 ¥1,348.96｜收入 ¥1,535.31｜净结余 ¥186.35</title><rect x="391.00" y="225.92" width="23.00" height="76.08" rx="3" class="bar bar-expense"/><rect x="419.00" y="215.41" width="23.00" height="86.59" rx="3" class="bar bar-income"/><text class="axis-label" x="416.50" y="329" text-anchor="middle">26/05</text></g><g class="month-group"><title>2026-06｜支出 ¥1,839.02｜收入 ¥3,130.23｜净结余 ¥1,291.21</title><rect x="466.67" y="198.28" width="23.00" height="103.72" rx="3" class="bar bar-expense"/><rect x="494.67" y="125.46" width="23.00" height="176.54" rx="3" class="bar bar-income"/><text class="axis-label" x="492.17" y="329" text-anchor="middle">26/06</text></g><g class="month-group"><title>2026-07｜支出 ¥2,022.40｜收入 ¥2,098.85｜净结余 ¥76.45</title><rect x="542.33" y="187.94" width="23.00" height="114.06" rx="3" class="bar bar-expense"/><rect x="570.33" y="183.62" width="23.00" height="118.38" rx="3" class="bar bar-income"/><text class="axis-label" x="567.83" y="329" text-anchor="middle">26/07</text></g><g class="month-group"><title>2026-08｜支出 ¥1,820.11｜收入 ¥1,500.00｜净结余 -¥320.11</title><rect x="618.00" y="199.35" width="23.00" height="102.65" rx="3" class="bar bar-expense"/><rect x="646.00" y="217.40" width="23.00" height="84.60" rx="3" class="bar bar-income"/><text class="axis-label" x="643.50" y="329" text-anchor="middle">26/08</text></g><g class="month-group"><title>2026-09｜支出 ¥1,626.91｜收入 ¥2,700.00｜净结余 ¥1,073.09</title><rect x="693.67" y="210.24" width="23.00" height="91.76" rx="3" class="bar bar-expense"/><rect x="721.67" y="149.72" width="23.00" height="152.28" rx="3" class="bar bar-income"/><text class="axis-label" x="719.17" y="329" text-anchor="middle">26/09</text></g><g class="month-group"><title>2026-10｜支出 ¥2,112.86｜收入 ¥2,211.71｜净结余 ¥98.85</title><rect x="769.33" y="182.83" width="23.00" height="119.17" rx="3" class="bar bar-expense"/><rect x="797.33" y="177.26" width="23.00" height="124.74" rx="3" class="bar bar-income"/><text class="axis-label" x="794.83" y="329" text-anchor="middle">26/10</text></g><g class="month-group"><title>2026-11｜支出 ¥1,676.33｜收入 ¥4,297.87｜净结余 ¥2,621.54</title><rect x="845.00" y="207.45" width="23.00" height="94.55" rx="3" class="bar bar-expense"/><rect x="873.00" y="59.60" width="23.00" height="242.40" rx="3" class="bar bar-income"/><text class="axis-label" x="870.50" y="329" text-anchor="middle">26/11</text></g><g class="month-group"><title>2026-12｜支出 ¥1,894.60｜收入 ¥2,240.51｜净结余 ¥345.91</title><rect x="920.67" y="195.14" width="23.00" height="106.86" rx="3" class="bar bar-expense"/><rect x="948.67" y="175.64" width="23.00" height="126.36" rx="3" class="bar bar-income"/><text class="axis-label" x="946.17" y="329" text-anchor="middle">26/12</text></g></svg></div>
+        <p class="chart-note">单位：人民币元。支出与收入分别统计；中性交易（如提现、零钱通存取）不计入这两根柱形。</p>
+      </section>
+
+      <section class="panel" id="categories" aria-labelledby="categories-title">
+        <div class="section-head"><span class="section-no">02</span><div><h2>支出类别</h2><p>按通用关键词规则归类后的支出结构；横向柱形越长，金额越高。</p></div></div>
+        <div class="chart-scroll"><svg class="chart" viewBox="0 0 1000 382" role="img" aria-label="支出类别横向柱状图，共 8 个类别" xmlns="http://www.w3.org/2000/svg"><g class="category-group"><title>餐饮美食｜支出 ¥9,117.21｜占比 43.1%｜572 笔</title><text class="cat-label" x="0" y="35" text-anchor="start">餐饮美食</text><rect class="cat-track" x="150" y="22" width="560" height="15" rx="7.5"/><rect class="cat-bar c0" x="150" y="22" width="560.00" height="15" rx="7.5"/><text class="cat-amount" x="842" y="35" text-anchor="end">¥9,117.21</text><text class="cat-share" x="978" y="35" text-anchor="end">43.1%</text></g><g class="category-group"><title>日用购物｜支出 ¥5,846.68｜占比 27.6%｜63 笔</title><text class="cat-label" x="0" y="81" text-anchor="start">日用购物</text><rect class="cat-track" x="150" y="68" width="560" height="15" rx="7.5"/><rect class="cat-bar c1" x="150" y="68" width="359.12" height="15" rx="7.5"/><text class="cat-amount" x="842" y="81" text-anchor="end">¥5,846.68</text><text class="cat-share" x="978" y="81" text-anchor="end">27.6%</text></g><g class="category-group"><title>交通出行｜支出 ¥1,478.66｜占比 7.0%｜150 笔</title><text class="cat-label" x="0" y="127" text-anchor="start">交通出行</text><rect class="cat-track" x="150" y="114" width="560" height="15" rx="7.5"/><rect class="cat-bar c2" x="150" y="114" width="90.82" height="15" rx="7.5"/><text class="cat-amount" x="842" y="127" text-anchor="end">¥1,478.66</text><text class="cat-share" x="978" y="127" text-anchor="end">7.0%</text></g><g class="category-group"><title>转账人情｜支出 ¥1,340.00｜占比 6.3%｜11 笔</title><text class="cat-label" x="0" y="173" text-anchor="start">转账人情</text><rect class="cat-track" x="150" y="160" width="560" height="15" rx="7.5"/><rect class="cat-bar c3" x="150" y="160" width="82.31" height="15" rx="7.5"/><text class="cat-amount" x="842" y="173" text-anchor="end">¥1,340.00</text><text class="cat-share" x="978" y="173" text-anchor="end">6.3%</text></g><g class="category-group"><title>学习提升｜支出 ¥1,245.19｜占比 5.9%｜12 笔</title><text class="cat-label" x="0" y="219" text-anchor="start">学习提升</text><rect class="cat-track" x="150" y="206" width="560" height="15" rx="7.5"/><rect class="cat-bar c4" x="150" y="206" width="76.48" height="15" rx="7.5"/><text class="cat-amount" x="842" y="219" text-anchor="end">¥1,245.19</text><text class="cat-share" x="978" y="219" text-anchor="end">5.9%</text></g><g class="category-group"><title>居住通讯｜支出 ¥1,082.00｜占比 5.1%｜14 笔</title><text class="cat-label" x="0" y="265" text-anchor="start">居住通讯</text><rect class="cat-track" x="150" y="252" width="560" height="15" rx="7.5"/><rect class="cat-bar c0" x="150" y="252" width="66.46" height="15" rx="7.5"/><text class="cat-amount" x="842" y="265" text-anchor="end">¥1,082.00</text><text class="cat-share" x="978" y="265" text-anchor="end">5.1%</text></g><g class="category-group"><title>运动娱乐｜支出 ¥994.32｜占比 4.7%｜48 笔</title><text class="cat-label" x="0" y="311" text-anchor="start">运动娱乐</text><rect class="cat-track" x="150" y="298" width="560" height="15" rx="7.5"/><rect class="cat-bar c1" x="150" y="298" width="61.07" height="15" rx="7.5"/><text class="cat-amount" x="842" y="311" text-anchor="end">¥994.32</text><text class="cat-share" x="978" y="311" text-anchor="end">4.7%</text></g><g class="category-group"><title>医疗健康｜支出 ¥45.00｜占比 0.2%｜1 笔</title><text class="cat-label" x="0" y="357" text-anchor="start">医疗健康</text><rect class="cat-track" x="150" y="344" width="560" height="15" rx="7.5"/><rect class="cat-bar c2" x="150" y="344" width="4.00" height="15" rx="7.5"/><text class="cat-amount" x="842" y="357" text-anchor="end">¥45.00</text><text class="cat-share" x="978" y="357" text-anchor="end">0.2%</text></g></svg></div>
+        <p class="chart-note">占比以全部支出为分母。类别只用于粗略观察结构，并非官方分类。</p>
+      </section>
+
+      <section class="obs-section" aria-labelledby="observations-title"><div class="section-head"><span class="section-no">03</span><div><h2 id="observations-title">本期观察</h2><p>从月份、类别和分类覆盖率三个角度，快速读懂这一年的账。</p></div></div><div class="observations"><article class="observation"><p class="tag">支出最高月份</p><h3 class="headline">2026 年 2 月</h3><p>当月支出 <strong>¥2,537.40</strong>，收入 ¥1,557.96，净结余 -¥979.44。</p></article><article class="observation"><p class="tag">最大支出类别</p><h3 class="headline">餐饮美食</h3><p>合计支出 <strong>¥9,117.21</strong>，占总支出的 43.1%，共 572 笔。</p></article><article class="observation"><p class="tag">分类覆盖情况</p><h3 class="headline">全部分类完成</h3><p>所有支出都命中了通用分类规则，没有未分类项。</p></article></div></section>
+
+      <section class="panel" id="monthly-table"><div class="section-head"><span class="section-no">04</span><div><h2>月度明细</h2><p>每个月汇总一行；金额为当月全部交易的合计。</p></div></div><div class="table-wrap"><table><caption class="sr-only">月度收支明细</caption><thead><tr><th scope="col">月份</th><th scope="col">支出</th><th scope="col">收入</th><th scope="col">中性交易</th><th scope="col">净结余</th><th scope="col">交易笔数</th></tr></thead><tbody><tr><td class="month-cell">2026-01</td><td>¥1,332.19</td><td>¥1,589.38</td><td>¥800.00</td><td class="positive">¥257.19</td><td>69</td></tr><tr><td class="month-cell">2026-02</td><td>¥2,537.40</td><td>¥1,557.96</td><td>¥400.00</td><td class="negative">-¥979.44</td><td>80</td></tr><tr><td class="month-cell">2026-03</td><td>¥1,134.53</td><td>¥2,203.96</td><td>¥1,300.00</td><td class="positive">¥1,069.43</td><td>69</td></tr><tr><td class="month-cell">2026-04</td><td>¥1,803.75</td><td>¥2,022.14</td><td>¥1,000.00</td><td class="positive">¥218.39</td><td>84</td></tr><tr><td class="month-cell">2026-05</td><td>¥1,348.96</td><td>¥1,535.31</td><td>¥1,000.00</td><td class="positive">¥186.35</td><td>78</td></tr><tr><td class="month-cell">2026-06</td><td>¥1,839.02</td><td>¥3,130.23</td><td>¥1,100.00</td><td class="positive">¥1,291.21</td><td>74</td></tr><tr><td class="month-cell">2026-07</td><td>¥2,022.40</td><td>¥2,098.85</td><td>¥1,000.00</td><td class="positive">¥76.45</td><td>81</td></tr><tr><td class="month-cell">2026-08</td><td>¥1,820.11</td><td>¥1,500.00</td><td>¥1,300.00</td><td class="negative">-¥320.11</td><td>76</td></tr><tr><td class="month-cell">2026-09</td><td>¥1,626.91</td><td>¥2,700.00</td><td>¥1,300.00</td><td class="positive">¥1,073.09</td><td>72</td></tr><tr><td class="month-cell">2026-10</td><td>¥2,112.86</td><td>¥2,211.71</td><td>¥900.00</td><td class="positive">¥98.85</td><td>84</td></tr><tr><td class="month-cell">2026-11</td><td>¥1,676.33</td><td>¥4,297.87</td><td>¥1,200.00</td><td class="positive">¥2,621.54</td><td>83</td></tr><tr><td class="month-cell">2026-12</td><td>¥1,894.60</td><td>¥2,240.51</td><td>¥1,100.00</td><td class="positive">¥345.91</td><td>78</td></tr></tbody><tfoot><tr><td>合计</td><td>¥21,149.06</td><td>¥27,087.92</td><td>¥12,400.00</td><td class="">¥5,938.86</td><td>928</td></tr></tfoot></table></div></section>
+
+      <section class="panel" id="category-table"><div class="section-head"><span class="section-no">05</span><div><h2>类别明细</h2><p>仅统计支出；类别由通用关键词规则自动判断。</p></div></div><div class="table-wrap"><table><caption class="sr-only">支出类别明细</caption><thead><tr><th scope="col">#</th><th scope="col">类别</th><th scope="col">支出金额</th><th scope="col">占比</th><th scope="col">笔数</th></tr></thead><tbody><tr><td class="rank">01</td><td class="month-cell">餐饮美食</td><td>¥9,117.21</td><td>43.1%</td><td>572</td></tr><tr><td class="rank">02</td><td class="month-cell">日用购物</td><td>¥5,846.68</td><td>27.6%</td><td>63</td></tr><tr><td class="rank">03</td><td class="month-cell">交通出行</td><td>¥1,478.66</td><td>7.0%</td><td>150</td></tr><tr><td class="rank">04</td><td class="month-cell">转账人情</td><td>¥1,340.00</td><td>6.3%</td><td>11</td></tr><tr><td class="rank">05</td><td class="month-cell">学习提升</td><td>¥1,245.19</td><td>5.9%</td><td>12</td></tr><tr><td class="rank">06</td><td class="month-cell">居住通讯</td><td>¥1,082.00</td><td>5.1%</td><td>14</td></tr><tr><td class="rank">07</td><td class="month-cell">运动娱乐</td><td>¥994.32</td><td>4.7%</td><td>48</td></tr><tr><td class="rank">08</td><td class="month-cell">医疗健康</td><td>¥45.00</td><td>0.2%</td><td>1</td></tr></tbody></table></div></section>
+    </main>
+
+    <footer class="privacy">
+      <h2>隐私说明</h2>
+      <p>本报告只包含按月份、类别汇总后的统计数字，不包含交易对方、商品、交易单号、商户单号、支付方式、备注，也不包含逐笔交易明细。本页使用完全合成的演示数据。仓库、报告和导出文件中都不包含任何真实用户的账单明细。</p>
+      <p>分类由通用关键词规则自动生成，演示数据只用于展示方法，不代表任何真实消费习惯。微信支付导出格式或分类规则变化时，结果可能随之变化。</p>
+      <div class="footer-meta">
+        <span>微信支付账单分析 · WeChat Bill Analyzer v0.1.0</span>
+        <span>离线静态报告 · 无 CDN、无统计脚本、无外部请求</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
